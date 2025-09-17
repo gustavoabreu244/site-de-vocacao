@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Vocacional Etec</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="intro-screen" class="screen active">
+            <h1>Descubra o seu Futuro na Etec!</h1>
+            <p>Prepare-se para embarcar em uma jornada de autodescoberta e encontrar o caminho que mais combina com você! Este teste vocacional foi feito para te ajudar a explorar os cursos técnicos da Etec e te dar um empurrãozinho na hora de escolher seu futuro profissional.</p>
+            <p>Responda às perguntas com sinceridade, pensando no que realmente te interessa e te motiva.</p>
+            <button id="start-button">Iniciar Teste</button>
+        </div>
+
+        <div id="quiz-screen" class="screen">
+            <h2 id="question-number"></h2>
+            <p id="question-text"></p>
+            <div id="image-container">
+                </div>
+            <div id="options-container"></div>
+            <button id="next-button">Próxima Pergunta</button>
+        </div>
+        
+        <div id="bubble-challenge-screen" class="screen challenge-screen">
+            <h2>Desafio: Estoure as Bolinhas!</h2>
+            <p>Clique em todas as bolinhas para continuar o quiz.</p>
+            <div id="challenge-container"></div>
+        </div>
+
+        <div id="tictactoe-screen" class="screen tictactoe-screen">
+            <h2>Desafio: Jogo da Velha</h2>
+            <p>Complete a sequência para continuar. Você joga com o **X**.</p>
+            <div id="tictactoe-container">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+            <p id="tictactoe-message"></p>
+            <button id="tictactoe-next-button" style="display:none;">Continuar Teste</button>
+        </div>
+
+        <div id="memory-game-screen" class="screen">
+            <h2>Desafio: Jogo da Memória</h2>
+            <p>Encontre todos os pares de cursos para revelar seu resultado!</p>
+            <div id="memory-game-container"></div>
+            <p id="memory-game-message"></p>
+        </div>
+        
+        <div id="results-screen" class="screen">
+            <h2>Seu Resultado</h2>
+            <p>Com base nas suas respostas, estes são os cursos que mais combinam com você:</p>
+            <ul id="results-list"></ul>
+            <p style="font-style: italic; font-size: 0.9rem; margin-top: 20px;">Lembre-se: este é apenas um guia. Explore os sites das Etecs e descubra os detalhes de cada curso!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
