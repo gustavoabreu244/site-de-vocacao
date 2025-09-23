@@ -1,4 +1,4 @@
-      // INÍCIO DO JAVASCRIPT
+ // INÍCIO DO JAVASCRIPT
         document.addEventListener('DOMContentLoaded', () => {
 
             // Mapeamento de cursos e suas descrições
@@ -31,21 +31,21 @@
             
             // URLs das imagens de cada pergunta (substitua os links)
             const questionImageURLs = [
-                'https://URL_DA_IMAGEM_PERGUNTA_1.jpg',
-                'https://URL_DA_IMAGEM_PERGUNTA_2.jpg',
-                'https://URL_DA_IMAGEM_PERGUNTA_3.jpg',
-                'https://URL_DA_IMAGEM_PERGUNTA_4.jpg',
-                'https://URL_DA_IMAGEM_PERGUNTA_5.jpg',
-                'https://URL_DA_IMAGEM_PERGUNTA_6.jpg',
-                'https://URL_DA_IMAGEM_PERGUNTA_7.jpg',
-                'https://URL_DA_IMAGEM_PERGUNTA_8.jpg',
-                'https://URL_DA_IMAGEM_PERGUNTA_9.jpg',
-                'https://URL_DA_IMAGEM_PERGUNTA_10.jpg',
-                'https://URL_DA_IMAGEM_PERGUNTA_11.jpg',
-                'https://URL_DA_IMAGEM_PERGUNTA_12.jpg',
-                'https://URL_DA_IMAGEM_PERGUNTA_13.jpg',
-                'https://URL_DA_IMAGEM_PERGUNTA_14.jpg',
-                'https://URL_DA_IMAGEM_PERGUNTA_15.jpg',
+                'https://i.pinimg.com/originals/dc/2d/14/dc2d14bf8591b7ebe65203b02d0a4d45.jpg',
+                'https://i.pinimg.com/736x/95/ee/e9/95eee9da31b6b5ac1ab1c164a88a1f95.jpg',
+                'https://wallpapers.com/images/hd/dark-anime-scenery-vlkz1gknsnxzrfne.jpg',
+                'https://img.freepik.com/fotos-premium/um-lago-de-montanha-com-um-lago-e-montanhas-ao-fundo_1153744-13445.jpg',
+                'https://img.freepik.com/fotos-premium/lago-de-montanha-azul-escuro-cercado-por-colinas-arborizadas_124507-45180.jpg?semt=ais_incoming&w=740&q=80',
+                'https://wallpapers.com/images/hd/red-mountains-4k-pc-iyqaq3h7p12d9vzc.jpg',
+                'https://i.pinimg.com/originals/90/4d/b1/904db1c50aa9ac1a6f7bc970eafa307b.jpg',
+                'https://img.freepik.com/fotos-premium/imagem-de-arvore-no-meio-de-um-lago-com-montanhas-ao-fundo-generative-ai_97167-3851.jpg?semt=ais_incoming&w=740&q=80',
+                'https://i.pinimg.com/originals/6f/c5/7d/6fc57d35223abd546c5f584a8e0204f2.jpg',
+                'https://i.pinimg.com/originals/5e/26/b6/5e26b62132aae554724512c88a19dc32.jpg',
+                'https://img.freepik.com/free-photo/nature-beauty-display-serene-mountain-landscape-generated-by-ai_188544-15540.jpg?semt=ais_incoming&w=740&q=80',
+                'https://img.freepik.com/free-photo/nature-beauty-reflected-tranquil-mountain-pond-generative-ai_188544-12810.jpg?semt=ais_incoming&w=740&q=80',
+                'https://img.freepik.com/vetores-premium/uma-paisagem-serena-de-montanha-com-um-lago-e-um-sol-no-ceu_697880-16393.jpg',
+                'https://i.pinimg.com/originals/a3/15/80/a3158011a18e623c4d25b68846ee9383.jpg',
+                'https://c4.wallpaperflare.com/wallpaper/586/603/742/minimalism-4k-for-mac-desktop-wallpaper-preview.jpg',
             ];
 
             // URLs das imagens do Jogo da Memória (substitua os links)
@@ -539,13 +539,8 @@
                 });
             }
         });
-        // FIM DO JAVASCRIPT
+       // FIM DO JAVASCRIPT
         // ... (seu código existente)
-
-let timer;
-let timeLeft = 30; // Tempo inicial em segundos
-
-const timerDisplay = document.getElementById('timer-display');
 
 // ... (encontre a função que inicia o jogo da memória)
 
@@ -591,3 +586,36 @@ function endMemoryGame(reason) {
 // if (matchedPairs === courses.length / 2) {
 //     endMemoryGame('completed');
 // }
+// Variáveis do temporizador
+let timer;
+let timeLeft = 30; // Começa com 5 segundos
+
+// Elementos das telas
+const screen1 = document.getElementById('screen-1');
+const screen2 = document.getElementById('screen-2');
+const timerDisplay = document.getElementById('timer-display');
+
+// --- Função de Lógica do Temporizador ---
+function startTimer() {
+    timer = setInterval(() => {
+        timeLeft--;
+        timerDisplay.textContent = timeLeft;
+
+        if (timeLeft <= 10) {
+            clearInterval(timer);
+            showNextScreen();
+        }
+    }, 1000); // A cada 1 segundo
+}
+
+// --- Função para Mudar de Tela ---
+function showNextScreen() {
+    // Remove a classe 'active' da tela atual (screen-1)
+    screen1.classList.remove('active');
+    
+    // Adiciona a classe 'active' à próxima tela (screen-2)
+    screen2.classList.add('active');
+}
+
+// Inicia o temporizador assim que a página é carregada
+document.addEventListener('DOMContentLoaded', startTimer);

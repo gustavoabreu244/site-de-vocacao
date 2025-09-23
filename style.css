@@ -14,7 +14,7 @@ body {
     background-color: #f0f0f0; /* Cor cinza claro */
 
     /* Ou, use uma imagem como fundo */
-    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHVSbqXcoJfM0Ir9TjgGxpbC7mxUyAIxOmfg&s');
+    background-image: url('https://wallpapers.com/images/featured/4k-pc-8dxv1c1kpj1bsvde.jpg');
     background-size: cover; /* Faz a imagem cobrir a tela toda */
     background-repeat: no-repeat; /* Evita que a imagem se repita */
     background-attachment: fixed; /* Fixa a imagem, para que não role com a página */
@@ -340,3 +340,7 @@ button:hover {
     color: var(--primary-color);
 }
 /* FIM DO CSS DO JOGO DA MEMÓRIA */
+#question-text {
+    font-size: 1.25rem; /* Increased from a smaller default size */
+    font-weight: 600; /* Made it a bit bolder for emphasis */
+  }
